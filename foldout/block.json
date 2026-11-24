@@ -1,0 +1,18 @@
+{
+  "id": "foldout",
+  "label": "Fold-out section",
+  "version": "1.0.0",
+  "level": 0,
+  "description": "A heading the visitor clicks to show or hide the text under it (an accordion), from <details><summary>.",
+  "fields": [
+    { "name": "summary", "label": "Heading (always shown)", "widget": "string" },
+    { "name": "body", "label": "Text (shown when opened)", "widget": "markdown" }
+  ],
+  "markdown": "<details>\\n<summary>Heading</summary>\\n\\nText in Markdown\\n\\n</details>",
+  "files": ["editor.js", "block.css"],
+  "npm": [],
+  "withoutJavaScript": "Works fully: <details> is built into the browser. Without the CSS it is the browser's own disclosure triangle.",
+  "source": "First built for a client site (Astro + Sveltia CMS), November 2026",
+  "author": "John Cornelison (Vashon Software)",
+  "license": "MIT"
+}

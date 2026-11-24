@@ -1,0 +1,24 @@
+{
+  "id": "slideshow",
+  "label": "Slideshow",
+  "version": "1.1.0",
+  "level": 1,
+  "description": "Pictures shown one at a time with previous/next, swipe, arrow keys and a '2 of 5' count. Optional size (full, medium, small) and turning by itself every 3-10 s with a Pause button.",
+  "fields": [
+    { "name": "slides", "label": "Pictures (shown in this order)", "widget": "list", "fields": [
+      { "name": "src", "label": "Picture", "widget": "image" },
+      { "name": "alt", "label": "Description (read aloud to blind visitors; required)", "widget": "string" },
+      { "name": "caption", "label": "Caption (optional, shown under the picture)", "widget": "string", "required": false }
+    ] },
+    { "name": "size", "label": "Size", "widget": "select", "options": ["full", "medium", "small"], "default": "full" },
+    { "name": "auto", "label": "Turn the pictures by itself", "widget": "boolean", "default": false },
+    { "name": "seconds", "label": "Seconds per picture (3 to 10)", "widget": "number", "default": 5 }
+  ],
+  "markdown": "<div class=\"slides[ slides-medium| slides-small]\"[ data-auto=\"5\"]>\\n\\n![description](/path/picture.jpg \"optional caption\")\\n\\n![description](/path/picture2.jpg)\\n\\n</div>",
+  "files": ["editor.js", "render.mjs", "block.css", "block.js"],
+  "npm": [],
+  "withoutJavaScript": "A sideways strip of pictures that swipes, scrolls, and takes arrow keys once focused. Without the CSS, or in any other Markdown tool: a column of pictures.",
+  "source": "First built for a client site (Astro + Sveltia CMS), November 2026",
+  "author": "John Cornelison (Vashon Software)",
+  "license": "MIT"
+}

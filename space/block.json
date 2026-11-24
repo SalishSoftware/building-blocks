@@ -1,0 +1,15 @@
+{
+  "id": "space",
+  "label": "Extra space",
+  "version": "1.0.0",
+  "level": 0,
+  "description": "One blank line's worth of space between paragraphs.",
+  "fields": [],
+  "markdown": "&nbsp;",
+  "files": ["editor.js", "render.mjs"],
+  "npm": [],
+  "withoutJavaScript": "Works fully (build-time only).",
+  "source": "First built for a client site (Astro + Sveltia CMS), November 2026",
+  "author": "John Cornelison (Vashon Software)",
+  "license": "MIT"
+}

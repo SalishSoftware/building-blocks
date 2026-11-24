@@ -1,0 +1,23 @@
+/* Block "foldout" 1.0.0: accordion sections, <details><summary>Heading</summary> ... </details> in
+   page text. Scoped to .prose (the page-text wrapper); change the selector if the site uses another.
+   Site variables used, with fallbacks: --field-line (rule color), --serif, --slow, --ease. */
+.prose details { clear: both; border-top: 1px solid var(--field-line, currentColor); padding: 0; }
+.prose details:last-of-type { border-bottom: 1px solid var(--field-line, currentColor); }
+.prose details > summary { cursor: pointer; list-style: none; padding: 14px 32px 14px 0; position: relative; font: 400 1.5rem/1.2 var(--serif, serif); }
+.prose details > summary::-webkit-details-marker { display: none; }
+/* The + is two thin bars; opening turns the upright bar flat, so + becomes a minus. */
+.prose details > summary::before, .prose details > summary::after {
+  content: ''; position: absolute; right: 6px; top: 50%; width: 16px; height: 1.5px; margin-top: -1px;
+  background: currentColor; transition: transform var(--slow, .4s) var(--ease, ease);
+}
+.prose details > summary::before { transform: rotate(90deg); }
+.prose details[open] > summary::before { transform: rotate(0deg); }
+/* Opens and closes smoothly where the browser can animate to "auto" height (others open at once). */
+.prose details { interpolate-size: allow-keywords; }
+.prose details::details-content { block-size: 0; overflow: hidden; transition: block-size var(--slow, .4s) var(--ease, ease), content-visibility var(--slow, .4s) allow-discrete; }
+.prose details[open]::details-content { block-size: auto; }
+.prose details > :not(summary) { margin-top: 0; }
+.prose details[open] { padding-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .prose details::details-content, .prose details > summary::before, .prose details > summary::after { transition: none; }
+}

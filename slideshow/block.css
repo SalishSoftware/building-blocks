@@ -1,0 +1,33 @@
+/* Block "slideshow" 1.1.0 (HTML from render.mjs, behavior from block.js).
+   Without JavaScript: a sideways strip that swipes, scrolls, and takes arrow keys once focused.
+   block.js adds .is-fade (cross-fade) and the ‹ 1 of 5 › bar below the picture.
+   Site variables used, with fallbacks: --ink (text color), --veil (button background). */
+.slides { clear: both; margin: 1.5em 0; }
+.slides-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; gap: 16px; }
+.slides-track:focus-visible { outline: 2px solid var(--ink, currentColor); outline-offset: 4px; }
+.slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; text-align: center; }
+.slide img { display: block; width: 100%; height: auto; max-height: 75svh; object-fit: contain; margin: 0; }
+.slide figcaption { font-size: .875rem; margin-top: 12px; }
+.slides.is-fade .slides-track { display: grid; overflow: hidden; scroll-snap-type: none; touch-action: pan-y; isolation: isolate; gap: 0; }
+.slides.is-fade .slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 1s cubic-bezier(.2, .6, .3, 1), visibility 0s linear 1s; }
+.slides.is-fade .slide.is-active { opacity: 1; visibility: visible; z-index: 1; transition: opacity 1s cubic-bezier(.2, .6, .3, 1); }
+.slides.is-fade .slide.is-leaving { visibility: visible; transition: opacity 1s cubic-bezier(.2, .6, .3, 1); }
+.slides.is-fade .slide img { transform: scale(1.08); }
+.slides.is-fade .is-active img { transform: none; transition: transform 1s cubic-bezier(.2, .6, .3, 1); }
+.slides.is-fade .is-leaving img { transform: none; }
+.slides-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+.slides-nav button { width: 44px; height: 44px; font-size: 2rem; line-height: 1; background: var(--veil, transparent); color: var(--ink, currentColor); border: 0; cursor: pointer; }
+.slides-count { min-width: 5em; text-align: center; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.slides-nav .slides-pause { font-size: .8rem; margin-left: 8px; }
+.slides-nav .slides-pause[hidden] { display: none; }
+/* Size option (editor Slideshow > Size): centered and narrower; full width again on phones. */
+.slides-medium, .slides-small { margin-inline: auto; }
+.slides-medium { max-width: 67%; }
+.slides-small { max-width: 50%; }
+.slides-medium .slide img { max-height: 60svh; }
+.slides-small .slide img { max-height: 45svh; }
+@media (max-width: 600px) { .slides-medium, .slides-small { max-width: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .slides.is-fade .slide, .slides.is-fade .slide.is-active, .slides.is-fade .slide.is-leaving, .slides.is-fade .is-active img { transition: none; }
+  .slides.is-fade .slide img { transform: none; }
+}

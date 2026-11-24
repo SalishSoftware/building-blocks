@@ -1,0 +1,18 @@
+{
+  "id": "newtab",
+  "label": "Link in a new tab",
+  "version": "1.0.0",
+  "level": 0,
+  "description": "A link on its own line that opens in a new tab. Also sets the site-wide rule: outside sites and PDFs open in a new tab, #same-tab keeps one in this tab, and screen readers hear 'opens in a new tab'.",
+  "fields": [
+    { "name": "text", "label": "Words to click", "widget": "string" },
+    { "name": "url", "label": "Address (a page such as /about, or a full https:// address)", "widget": "string" }
+  ],
+  "markdown": "[Words to click](/address#new-tab)",
+  "files": ["editor.js", "render.mjs"],
+  "npm": [],
+  "withoutJavaScript": "Works fully (build-time only).",
+  "source": "First built for a client site (Astro + Sveltia CMS), November 2026",
+  "author": "John Cornelison (Vashon Software)",
+  "license": "MIT"
+}
