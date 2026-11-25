@@ -1,0 +1,12 @@
+{
+  "name": "building-blocks",
+  "private": true,
+  "description": "Content blocks for Sveltia CMS sites. This file only runs the tests; sites copy block folders, not this.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

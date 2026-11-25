@@ -51,6 +51,9 @@ pipeline, not a component.
 
 ## Changing a block
 
+- Run `npm test` (Node 20 or later; nothing to install). It checks that each `block.json` matches
+  its files, that each editor component reads back the Markdown it writes, and what each
+  `render.mjs` does. GitHub runs it on every push and pull request. Add a test with each fix.
 - Bump `version` in `block.json` (semver) and add a line under "Changes" in its README.
 - **The Markdown a block writes is a public format.** Saved pages hold it. Changing it is a major
   version and needs a migration note; reading old forms should keep working.
