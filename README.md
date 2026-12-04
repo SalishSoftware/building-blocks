@@ -10,7 +10,7 @@ folder per block; copy the folders you want into your site.
 | Fold-out section | `foldout/` | 1.0.0 | 0 (HTML + CSS) | A heading that opens to show more text (`<details>`) |
 | Extra space | `space/` | 1.0.0 | 0 | One blank line's worth of space between paragraphs |
 | Link in a new tab | `newtab/` | 1.0.0 | 0 | A link that opens in a new tab, plus a site-wide new-tab rule with screen-reader text |
-| Slideshow | `slideshow/` | 1.1.0 | 1 (one script file) | Pictures one at a time with previous/next, swipe, arrow keys and a "2 of 5" count; optional size and turning by itself with a Pause button. Without JavaScript, a sideways strip that swipes and scrolls |
+| Slideshow | `slideshow/` | 1.2.0 | 1 (one script file) | Pictures one at a time with previous/next, swipe, arrow keys and a "2 of 5" count; optional size and turning by itself with a Pause button. Without JavaScript, a sideways strip that swipes and scrolls |
 
 **Levels:** 0 means the block is plain HTML and CSS after the build, with no script on the page.
 1 means it adds one small script file, loaded only on pages that use the block.
@@ -53,7 +53,8 @@ pipeline, not a component.
 
 - Run `npm test` (Node 20 or later; nothing to install). It checks that each `block.json` matches
   its files, that each editor component reads back the Markdown it writes, and what each
-  `render.mjs` does. GitHub runs it on every push and pull request. Add a test with each fix.
+  `render.mjs` does, and runs each page script (`block.js`) against a small fake page
+  (`test/script.test.mjs`). GitHub runs it on every push and pull request. Add a test with each fix.
 - Bump `version` in `block.json` (semver) and add a line under "Changes" in its README.
 - **The Markdown a block writes is a public format.** Saved pages hold it. Changing it is a major
   version and needs a migration note; reading old forms should keep working.

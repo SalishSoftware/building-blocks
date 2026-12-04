@@ -1,4 +1,4 @@
-// Block "slideshow" 1.1.0.
+// Block "slideshow" 1.2.0.
 // Insert > "Slideshow": pictures shown one at a time. Writes a <div class="slides"> holding ordinary
 // Markdown pictures, one per paragraph, so it shows as a column of pictures anywhere the slideshow
 // code isn't present. Each picture's Title is its caption (in a slideshow it is never a size word).

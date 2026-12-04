@@ -1,4 +1,4 @@
-/* Block "slideshow" 1.1.0 (HTML from render.mjs, behavior from block.js).
+/* Block "slideshow" 1.2.0 (HTML from render.mjs, behavior from block.js).
    Without JavaScript: a sideways strip that swipes, scrolls, and takes arrow keys once focused.
    block.js adds .is-fade (cross-fade) and the ‹ 1 of 5 › bar below the picture.
    Site variables used, with fallbacks: --ink (text color), --veil (button background). */

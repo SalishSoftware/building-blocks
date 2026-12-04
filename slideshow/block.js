@@ -1,4 +1,4 @@
-// Block "slideshow" 1.1.0: the page script.
+// Block "slideshow" 1.2.0: the page script.
 // Every Slideshow block on the page (HTML from render.mjs) becomes a cross-fade: the incoming picture
 // fades in while settling from slightly enlarged to full size. Previous / next buttons, swipe, arrow
 // keys, and a "2 of 5" count. A slideshow with data-auto="seconds" turns by itself and gets a Pause
@@ -44,12 +44,32 @@
     let current = 0;
     let leaveTimer = 0;
 
+    // The cross-fade stacks every slide in one spot, so the browser counts them all as on screen and
+    // loading="lazy" stops holding them back: a 12-picture slideshow downloaded all 12 at once
+    // (1.1 MB on a phone). So before stacking, park each later picture's address in data- attributes
+    // (removing src also cancels a download already started) and load it just before it shows.
+    for (const img of slides.slice(1).map((s) => s.querySelector('img'))) {
+      if (!img || (img.complete && img.naturalWidth)) continue;
+      if (img.hasAttribute('srcset')) { img.dataset.srcset = img.getAttribute('srcset'); img.removeAttribute('srcset'); }
+      if (img.hasAttribute('src')) { img.dataset.src = img.getAttribute('src'); img.removeAttribute('src'); }
+    }
+    const load = (slide) => {
+      const img = slide?.querySelector('img');
+      if (!img) return;
+      if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
+      if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+    };
+    const at = (direction) => slides[(current + direction + slides.length) % slides.length];
+
     // Only the showing picture can be reached by Tab or a screen reader.
     const mark = () => {
       slides.forEach((s, i) => { s.inert = i !== current; });
       if (status) status.textContent = `${current + 1} of ${slides.length}`;
     };
     root.classList.add('is-fade');
+    // A visitor reaching for the buttons will likely want the next picture (or the one before).
+    root.addEventListener('pointerenter', () => load(at(1)));
+    root.addEventListener('focusin', () => { load(at(1)); load(at(-1)); });
     slides[0].classList.add('is-active');
     mark();
 
@@ -65,10 +85,13 @@
       slides[current].classList.add('is-active');
       leaveTimer = setTimeout(() => old.classList.remove('is-leaving'), FADE_MS);
       mark();
+      load(at(1)); // get the following picture ready
     };
     // Wait (briefly) for the next picture so it never fades in blank.
     const step = (direction) => {
-      const img = slides[(current + direction + slides.length) % slides.length].querySelector('img');
+      const slide = at(direction);
+      load(slide);
+      const img = slide.querySelector('img');
       const ready = img && !img.complete ? Promise.race([img.decode(), new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve();
       ready.catch(() => {}).then(() => show(current + direction));
     };

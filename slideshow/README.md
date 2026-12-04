@@ -1,4 +1,4 @@
-# Slideshow (`slideshow`) 1.1.0
+# Slideshow (`slideshow`) 1.2.0
 
 Pictures shown one at a time, in page text. Level 1: one script file, loaded only on pages that
 have a slideshow.
@@ -58,9 +58,17 @@ reads. In any other Markdown tool it is a column of pictures.
 5. JavaScript off: a strip that swipes and scrolls.
 6. Both themes: buttons and the focus ring are visible. Phone width: medium/small go full width.
 7. Remove a description: `check-site` warns.
+8. Weight: with 5+ pictures, a phone-size load (DevTools Network, cache off) fetches only the first
+   picture's file until the slideshow turns.
 
 ## Changes
 
+- 1.2.0 (2026-12-04): loads only the picture on screen. The cross-fade stacks every slide in one
+  spot, so `loading="lazy"` held nothing back and every picture downloaded with the page (on a
+  client home page: 12 paintings, 1.6 MB on a phone; after the same fix 0.5 MB).
+  `block.js` now moves each later picture's `src`/`srcset` into `data-` attributes before stacking,
+  and loads one just before it shows, plus the next one, and on pointer-over or keyboard focus.
+  Update a site by copying `block.js`; give its script address a `?v=` so browsers take the new file.
 - 1.1.0 (2026-11-24): first published here, from a client site (where it was 1.0 on 2026-11-21,
   then Size and Turn by itself). Changes from that site: home-page carousel code left out; `.prose` scoping
   dropped from the image rules; CSS variables get fallbacks; `check()` and `hasSlides()` exported.

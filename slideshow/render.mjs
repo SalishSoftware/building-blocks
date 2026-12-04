@@ -1,4 +1,4 @@
-// Block "slideshow" 1.1.0: site side.
+// Block "slideshow" 1.2.0: site side.
 // Turns each <div class="slides"> in rendered Markdown into a strip of <figure>s that block.js makes
 // into a cross-fade with buttons. Each picture's title is its caption. Anything other than pictures
 // inside the block is dropped. Options on the wrapper are carried to the <section>: a size class
